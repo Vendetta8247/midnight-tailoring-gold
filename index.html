@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Tailoring Gold Guide — WoW: The War Within</title>
+  <meta name="description" content="World of Warcraft Midnight Tailoring gold-making guide. Farm cloth, master specializations, and dominate the Auction House.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Wowhead tooltip embed -->
+  <script>const whTooltips = { colorLinks: false, iconizeLinks: true, renameLinks: false };</script>
+  <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <style>
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --wow-gold: #FFD100;
+      --wow-gold-light: #FFE680;
+      --wow-gold-dark: #8B6914;
+      --wow-gold-border: #C79C6E;
+      --wow-bg-dark: #0D0D1A;
+      --wow-bg-panel: #1A1A2E;
+      --wow-brown-dark: #3C2A1A;
+      --wow-cloth-purple: #6B3FA0;
+      --wow-cloth-lavender: #C0A0E0;
+      --wow-text-white: #E2E8F0;
+      --wow-epic: #A335EE;
+      --wow-rare: #0070DD;
+      --wow-uncommon: #1EFF00;
+      --wow-legendary: #FF8000;
+    }
+
+    body {
+      background: var(--wow-bg-dark);
+      color: var(--wow-text-white);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      height: 60px;
+      background: rgba(10, 10, 21, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, transparent 0%, var(--wow-gold-border) 30%, var(--wow-gold) 50%, var(--wow-gold-border) 70%, transparent 100%) 1;
+      transition: background 0.3s ease;
+    }
+    .navbar.scrolled { background: rgba(10, 10, 21, 0.97); }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-icon { width: 24px; height: 24px; color: var(--wow-gold); }
+    .nav-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--wow-gold);
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-link {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wow-gold-border);
+      text-decoration: none;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--wow-gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: var(--wow-gold); text-shadow: 0 0 8px rgba(255, 209, 0, 0.3); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ============================================
+       HERO
+       ============================================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 60px;
+      min-height: 520px;
+      background: radial-gradient(ellipse at center, #2A1A3A 0%, var(--wow-bg-dark) 70%);
+      text-align: center;
+      position: relative;
+    }
+    .hero-title {
+      font-family: 'MedievalSharp', cursive;
+      font-size: 56px;
+      color: var(--wow-gold);
+      text-shadow: 0 0 20px rgba(255, 209, 0, 0.2), 0 0 60px rgba(255, 165, 0, 0.08);
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      color: var(--wow-gold-border);
+      letter-spacing: 6px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .hero-expansion {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--wow-cloth-lavender);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-desc {
+      max-width: 680px;
+      font-size: 16px;
+      color: var(--wow-text-white);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ============================================
+       DIVIDERS
+       ============================================ */
+    .wow-divider {
+      width: 400px;
+      height: 3px;
+      margin: 24px auto;
+      position: relative;
+      background: linear-gradient(90deg, transparent 0%, var(--wow-gold-dark) 15%, var(--wow-gold) 50%, var(--wow-gold-dark) 85%, transparent 100%);
+    }
+    .wow-divider::after {
+      content: '\25C6';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--wow-gold);
+      font-size: 12px;
+      background: var(--wow-bg-dark);
+      padding: 0 10px;
+      text-shadow: 0 0 6px rgba(255, 209, 0, 0.4);
+    }
+    .wow-divider.on-panel::after { background: var(--wow-bg-panel); }
+    .wow-divider.purple {
+      background: linear-gradient(90deg, transparent 0%, var(--wow-cloth-purple) 15%, var(--wow-cloth-lavender) 50%, var(--wow-cloth-purple) 85%, transparent 100%);
+    }
+    .wow-divider.purple::after { color: var(--wow-cloth-lavender); }
+
+    /* ============================================
+       WOW BUTTON
+       ============================================ */
+    .wow-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 32px;
+      background: linear-gradient(180deg, #4a3c28 0%, #2a1e14 50%, #4a3c28 100%);
+      border: 2px solid var(--wow-gold-border);
+      border-radius: 2px;
+      color: var(--wow-gold);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 209, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .wow-button:hover {
+      border-color: var(--wow-gold);
+      color: var(--wow-gold-light);
+      box-shadow: inset 0 1px 0 rgba(255, 209, 0, 0.2), 0 0 20px rgba(255, 209, 0, 0.2);
+    }
+    .wow-button:active { transform: translateY(1px); }
+    .wow-button svg { width: 18px; height: 18px; }
+
+    /* ============================================
+       SECTIONS
+       ============================================ */
+    .content-section { padding: 70px 80px; max-width: 1440px; margin: 0 auto; }
+    .alt-bg {
+      background: var(--wow-bg-panel);
+      max-width: none;
+      border-top: 1px solid rgba(139, 105, 20, 0.3);
+      border-bottom: 1px solid rgba(139, 105, 20, 0.3);
+    }
+    .purple-bg {
+      background: linear-gradient(180deg, var(--wow-bg-dark) 0%, #1A0A2E 50%, var(--wow-bg-dark) 100%);
+      max-width: none;
+    }
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .section-icon { width: 28px; height: 28px; flex-shrink: 0; }
+    .section-icon.gold { color: var(--wow-gold); }
+    .section-icon.green { color: var(--wow-uncommon); }
+    .section-icon.purple { color: var(--wow-cloth-lavender); }
+    .section-icon.orange { color: var(--wow-legendary); }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--wow-gold);
+      letter-spacing: 3px;
+    }
+    .section-body { margin-top: 32px; }
+
+    /* ============================================
+       TAILORING BASICS
+       ============================================ */
+    .basics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .basics-text h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--wow-gold);
+      margin-bottom: 10px;
+    }
+    .basics-text p {
+      color: var(--wow-text-white);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .highlight { color: var(--wow-gold-border); font-weight: 600; }
+
+    /* WoW Tabs on right column */
+    .wow-tabs {
+      width: 100%;
+    }
+    .wow-tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--wow-gold-dark);
+    }
+    .wow-tab {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wow-gold-border);
+      background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+      border: 1px solid var(--wow-gold-dark);
+      border-bottom: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+      position: relative;
+      top: 2px;
+      border-radius: 3px 3px 0 0;
+      user-select: none;
+    }
+    .wow-tab:hover {
+      color: var(--wow-gold);
+      background: linear-gradient(180deg, #252540 0%, #1a1a2e 100%);
+    }
+    .wow-tab.active {
+      color: var(--wow-gold);
+      background: linear-gradient(180deg, #2a2a45 0%, var(--wow-bg-panel) 100%);
+      border-color: var(--wow-gold-border);
+      border-bottom: 2px solid var(--wow-bg-panel);
+      text-shadow: 0 0 6px rgba(255, 209, 0, 0.15);
+    }
+    .wow-tab-content {
+      background: var(--wow-bg-panel);
+      border: 1px solid var(--wow-gold-dark);
+      border-top: none;
+      border-radius: 0 4px 4px 4px;
+      padding: 16px;
+    }
+    .wow-tab-panel { display: none; }
+    .wow-tab-panel.active { display: block; }
+    .wow-tab-panel img {
+      width: 100%;
+      border: 1px solid var(--wow-gold-dark);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .wow-tab-panel .tab-caption {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--wow-gold-dark);
+      text-align: center;
+      margin-top: 6px;
+    }
+    .wow-tab-panel .tab-tip {
+      font-size: 12px;
+      color: var(--wow-uncommon);
+      font-style: italic;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ============================================
+       ITEMS SECTION
+       ============================================ */
+    .items-intro {
+      text-align: center;
+      max-width: 650px;
+      margin: 24px auto 0;
+      font-size: 15px;
+    }
+    .items-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #1A1A2E 0%, #0F0F20 100%);
+      border: 1px solid var(--wow-gold-dark);
+      border-radius: 4px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      min-width: 180px;
+    }
+    .item-card:hover {
+      border-color: var(--wow-gold-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 209, 0, 0.1);
+    }
+    .item-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-header a {
+      text-decoration: none;
+      font-size: 0;
+      line-height: 0;
+    }
+    .item-name {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .item-name.epic { color: var(--wow-epic); }
+    .item-name.legendary { color: var(--wow-legendary); }
+    .item-name.uncommon { color: var(--wow-uncommon); }
+    .item-note {
+      font-size: 12px;
+      color: #9CA3AF;
+      text-align: center;
+      max-width: 160px;
+      line-height: 1.4;
+    }
+    .items-ids {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: #6B7280;
+    }
+    .items-ids code {
+      color: var(--wow-gold-border);
+      background: rgba(139, 105, 20, 0.1);
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+
+    /* ============================================
+       FARMING LOCATION
+       ============================================ */
+    .farming-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .farming-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--wow-gold);
+      margin-bottom: 16px;
+    }
+    .farming-info p { line-height: 1.8; margin-bottom: 16px; }
+    .location-name { color: var(--wow-rare); font-weight: 600; }
+    .zone-name { color: var(--wow-uncommon); font-weight: 600; }
+
+    .warning-box {
+      background: linear-gradient(135deg, rgba(139, 105, 20, 0.12) 0%, rgba(179, 0, 0, 0.08) 100%);
+      border: 1px solid rgba(255, 128, 0, 0.25);
+      border-left: 3px solid var(--wow-legendary);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .warning-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--wow-legendary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .warning-box p { font-size: 14px; line-height: 1.6; margin-bottom: 0; }
+
+    .farming-map img {
+      width: 100%;
+      border: 2px solid var(--wow-gold-dark);
+      border-radius: 4px;
+      transition: border-color 0.3s ease;
+    }
+    .farming-map img:hover { border-color: var(--wow-gold-border); }
+    .map-caption {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--wow-gold-dark);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ============================================
+       ADDONS
+       ============================================ */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .addon-card {
+      background: linear-gradient(180deg, #1A1A2E 0%, #0F0F20 100%);
+      border: 1px solid var(--wow-gold-dark);
+      border-radius: 4px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .addon-card:hover {
+      border-color: var(--wow-gold-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 209, 0, 0.06);
+    }
+    .addon-header { display: flex; align-items: center; justify-content: space-between; }
+    .addon-name {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--wow-gold);
+    }
+    .addon-link {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wow-legendary);
+      text-decoration: none;
+      padding: 6px 16px;
+      border: 1px solid var(--wow-legendary);
+      border-radius: 2px;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .addon-link:hover {
+      background: rgba(255, 128, 0, 0.1);
+      box-shadow: 0 0 10px rgba(255, 128, 0, 0.15);
+    }
+    .addon-desc { font-size: 14px; line-height: 1.7; }
+    .addon-screenshot {
+      width: 100%;
+      border: 1px solid rgba(139, 105, 20, 0.3);
+      border-radius: 4px;
+    }
+    .addon-items { font-size: 13px; color: #9CA3AF; }
+    .addon-items code {
+      color: var(--wow-gold-border);
+      background: rgba(139, 105, 20, 0.1);
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 40px 80px;
+      background: #0A0A15;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, transparent 0%, var(--wow-gold-border) 30%, var(--wow-gold) 50%, var(--wow-gold-border) 70%, transparent 100%) 1;
+      text-align: center;
+    }
+    .footer-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--wow-gold-dark);
+      letter-spacing: 4px;
+    }
+    .footer-disclaimer { font-size: 12px; color: #6B7280; max-width: 600px; line-height: 1.5; }
+    .footer-note { font-size: 11px; color: #4B5563; }
+
+    /* ============================================
+       LIGHTBOX
+       ============================================ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      padding: 40px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border: 2px solid var(--wow-gold-dark);
+      border-radius: 4px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: var(--wow-gold-border);
+      font-size: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s ease;
+      font-family: sans-serif;
+    }
+    .lightbox-close:hover { color: var(--wow-gold); }
+    .zoomable { cursor: zoom-in; }
+
+    /* ============================================
+       SCROLL REVEAL (subtle)
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .content-section { padding: 50px 40px; }
+      .basics-grid { grid-template-columns: 1fr; }
+      .farming-layout { grid-template-columns: 1fr; }
+      .hero-title { font-size: 44px; }
+    }
+    @media (max-width: 768px) {
+      .addons-grid { grid-template-columns: 1fr; }
+      .navbar { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .nav-link { font-size: 11px; }
+      .hero { padding: 60px 24px; min-height: 420px; }
+      .hero-title { font-size: 36px; }
+      .hero-subtitle { font-size: 20px; letter-spacing: 3px; }
+      .wow-divider { width: 280px; }
+      .content-section { padding: 40px 24px; }
+      .items-row { gap: 20px; }
+      .wow-tab { padding: 6px 12px; font-size: 10px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 28px; }
+      .hero-subtitle { font-size: 16px; letter-spacing: 2px; }
+      .items-row { flex-direction: column; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5.2 6.2 1.4 1.4"/><path d="M2 13h2"/><path d="M20 13h2"/><path d="m17.4 7.6 1.4-1.4"/><path d="M22 2 2 22"/><path d="M8 8a5 5 0 1 0 7 7"/><path d="M12 2v2"/>
+      </svg>
+      <span class="nav-title">Midnight Tailoring</span>
+    </a>
+    <div class="nav-links">
+      <a href="#basics" class="nav-link">Basics</a>
+      <a href="#items" class="nav-link">Items</a>
+      <a href="#farming" class="nav-link">Farming</a>
+      <a href="#addons" class="nav-link">Addons</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <h1 class="hero-title">MIDNIGHT TAILORING</h1>
+    <h2 class="hero-subtitle">Gold Making Guide</h2>
+    <p class="hero-expansion">The War Within: Midnight</p>
+    <div class="wow-divider"></div>
+    <p class="hero-desc">
+      Master the art of Tailoring in Midnight. Learn where to farm cloth,
+      how specializations boost your yield, and turn raw materials into serious gold.
+    </p>
+    <a href="#basics" class="wow-button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+      </svg>
+      Start Reading
+    </a>
+  </section>
+
+  <!-- ========== TAILORING BASICS ========== -->
+  <section id="basics" class="content-section alt-bg">
+    <div class="section-header">
+      <svg class="section-icon gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/>
+      </svg>
+      <h2 class="section-title">TAILORING BASICS</h2>
+    </div>
+    <div class="wow-divider on-panel"></div>
+
+    <div class="section-body basics-grid reveal">
+      <div class="basics-text">
+        <h3>How Cloth Works</h3>
+        <p>
+          In Midnight, cloth drops from <span class="highlight">humanoid enemies</span> across
+          all Midnight zones. Every humanoid you kill has a chance to drop
+          Midnight-tier cloth — the core material for all Tailoring recipes.
+        </p>
+        <p>
+          There are three types:
+          <span style="color: var(--wow-epic); font-weight: 600;">Arcanoweave Cloth</span>,
+          <span style="color: var(--wow-legendary); font-weight: 600;">Sunfire Silk</span>,
+          and <span style="color: var(--wow-uncommon); font-weight: 600;">Bright Linen</span>.
+          Bright Linen is a core material but considerably less valuable than the other two.
+        </p>
+
+        <h3>Unlocking Cloth Drops</h3>
+        <p>
+          Arcanoweave and Sunfire don't drop by default. You need to unlock
+          <span class="highlight">Arcanoweaving</span> to start dropping Arcanoweave Cloth, and
+          <span class="highlight">Sunfire Silk Weaving</span> to start dropping Sunfire Silk.
+          Both require <span style="color: var(--wow-epic); font-weight: 600;">20 points in Nimble Needlework</span>
+          to unlock.
+        </p>
+
+        <h3>Specializations</h3>
+        <p>
+          <span class="highlight">Fabric Specialist</span> — Improves your ability to find cloth
+          and increases quality. At 25 points in Eastern Kingdoms Cloth, high-quality drops
+          increase significantly in Eversong Woods and Zul'Aman.
+        </p>
+        <p>
+          <span class="highlight">Nimble Needlework</span> — Empowers techniques with Sunfire and
+          Arcanoweave. Essential for unlocking the premium cloth drops and maximizing craft profits.
+        </p>
+      </div>
+      <div class="wow-tabs">
+        <div class="wow-tab-bar">
+          <button class="wow-tab active" data-tab="fabric">Fabric Specialist</button>
+          <button class="wow-tab" data-tab="nimble">Nimble Needlework</button>
+          <button class="wow-tab" data-tab="eastern">Eastern Kingdoms</button>
+        </div>
+        <div class="wow-tab-content">
+          <div class="wow-tab-panel active" id="tab-fabric">
+            <img src="specialization2.png" alt="Fabric Specialist talent tree" class="zoomable">
+            <p class="tab-caption">Fabric Specialist — Improves cloth drop rate &amp; quality</p>
+            <p class="tab-tip">Max this tree first for the best base cloth yield.</p>
+          </div>
+          <div class="wow-tab-panel" id="tab-nimble">
+            <img src="specialization1.png" alt="Nimble Needlework talent tree" class="zoomable">
+            <p class="tab-caption">Nimble Needlework — Unlocks Arcanoweave &amp; Sunfire drops</p>
+            <p class="tab-tip">20 points here unlocks both premium cloth types.</p>
+          </div>
+          <div class="wow-tab-panel" id="tab-eastern">
+            <img src="specialization3.png" alt="Eastern Kingdoms Cloth specialization" class="zoomable">
+            <p class="tab-caption">Eastern Kingdoms Cloth — Zone-specific quality bonus</p>
+            <p class="tab-tip">This is why we farm in Zul'Aman.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ITEMS ========== -->
+  <section id="items" class="content-section purple-bg">
+    <div class="section-header">
+      <svg class="section-icon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+      </svg>
+      <h2 class="section-title">CLOTH ITEMS</h2>
+    </div>
+    <div class="wow-divider purple"></div>
+
+    <p class="items-intro">
+      Hover over the icons to see full item details from Wowhead.
+    </p>
+
+    <div class="items-row">
+      <div class="item-card reveal" data-wh-item="237018">
+        <div class="item-header">
+          <a href="https://www.wowhead.com/item=237018/arcanoweave" target="_blank" rel="noopener" data-wh-icon-size="medium" class="item-wh-link"></a>
+          <span class="item-name epic">Arcanoweave</span>
+        </div>
+        <span class="item-note">Rare arcane-infused cloth. High value at all ranks.</span>
+      </div>
+      <div class="item-card reveal" data-wh-item="237016">
+        <div class="item-header">
+          <a href="https://www.wowhead.com/item=237016/sunfire-silk" target="_blank" rel="noopener" data-wh-icon-size="medium" class="item-wh-link"></a>
+          <span class="item-name legendary">Sunfire Silk</span>
+        </div>
+        <span class="item-note">Premium silk. Top-tier material, highest value.</span>
+      </div>
+      <div class="item-card reveal" data-wh-item="236963">
+        <div class="item-header">
+          <a href="https://www.wowhead.com/item=236963/bright-linen" target="_blank" rel="noopener" data-wh-icon-size="medium" class="item-wh-link"></a>
+          <span class="item-name uncommon">Bright Linen</span>
+        </div>
+        <span class="item-note">Core material. Common drop, lower value.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FARMING LOCATION ========== -->
+  <section id="farming" class="content-section alt-bg">
+    <div class="section-header">
+      <svg class="section-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <h2 class="section-title">FARMING LOCATION</h2>
+    </div>
+    <div class="wow-divider on-panel"></div>
+
+    <div class="section-body farming-layout">
+      <div class="farming-info reveal">
+        <h3>Recommended Spot</h3>
+        <p>
+          There are plenty of spots to farm cloth across the Midnight zones, but my personal
+          favorite is <span class="location-name">Broken Throne</span> in
+          <span class="zone-name">Zul'Aman</span>.
+        </p>
+        <p>
+          The area is packed with humanoid enemies that respawn quickly. Pretty much
+          any clump of adds here is great for farming — you can pull large groups and
+          AoE them down efficiently. The density makes this spot ideal for both raw cloth
+          and any bonus loot.
+        </p>
+        <p>
+          With the <span style="color: var(--wow-rare); font-weight: 600;">Eastern Kingdoms Cloth</span>
+          specialization invested, you'll see noticeably higher quality cloth drops here.
+          This stacks with the Fabric Specialist tree for maximum yield.
+        </p>
+
+        <div class="warning-box">
+          <div class="warning-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Watch Out for Elementals
+          </div>
+          <p>
+            Be mindful of the elemental packs scattered around the area. They hit hard
+            and don't drop any valuable loot. Avoid pulling them — stick to the
+            humanoid groups for the best gold per hour.
+          </p>
+        </div>
+
+        <div class="warning-box" style="margin-top: 16px; border-left-color: var(--wow-gold); border-color: rgba(255, 209, 0, 0.25);">
+          <div class="warning-title" style="color: var(--wow-gold);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+            Track Treasures
+          </div>
+          <p>
+            While farming, keep an eye out for treasures like
+            <span style="color: var(--wow-gold); font-weight: 600;">Twilight Ordinance</span>
+            scattered around the zone. These can contain additional specialization points
+            for your profession — free knowledge you'd be missing otherwise.
+          </p>
+          <img src="treasure.png" alt="Twilight Ordinance treasure" style="margin-top: 10px; border: 1px solid var(--wow-gold-dark); border-radius: 3px; max-width: 220px;">
+        </div>
+      </div>
+      <div class="farming-map reveal">
+        <img src="map_farming_spots.png" alt="Broken Throne farming spots map with marked locations" class="zoomable">
+        <p class="map-caption">Broken Throne, Zul'Aman — Gold circles mark recommended farming spots</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ADDONS ========== -->
+  <section id="addons" class="content-section">
+    <div class="section-header">
+      <svg class="section-icon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/>
+      </svg>
+      <h2 class="section-title">RECOMMENDED ADDONS</h2>
+    </div>
+    <div class="wow-divider"></div>
+
+    <div class="section-body addons-grid">
+      <div class="addon-card reveal">
+        <div class="addon-header">
+          <span class="addon-name">FarmingTracker</span>
+          <a href="https://www.curseforge.com/wow/addons/farmingtracker" target="_blank" rel="noopener" class="addon-link">CurseForge</a>
+        </div>
+        <p class="addon-desc">
+          Tracks your farming progress in real-time. Set target amounts for each cloth type
+          and watch your progress as you farm. Supports custom presets — create a "Tailor"
+          profile with all cloth item IDs pre-loaded.
+        </p>
+        <img src="addon1.jpg" alt="FarmingTracker addon interface showing tailoring preset" class="addon-screenshot zoomable">
+        <p class="addon-items">
+          Item IDs for the Tailor preset:
+          <code>236963</code> <code>236965</code>
+          <code>237016</code> <code>237015</code>
+          <code>237017</code> <code>237018</code>
+        </p>
+      </div>
+
+      <div class="addon-card reveal">
+        <div class="addon-header">
+          <span class="addon-name">WeeklyKnowledge</span>
+          <a href="https://www.curseforge.com/wow/addons/weeklyknowledge" target="_blank" rel="noopener" class="addon-link">CurseForge</a>
+        </div>
+        <p class="addon-desc">
+          Essential for tracking your profession progression across characters. Shows your
+          skill level, concentration, knowledge points, weekly quest completions, treatises,
+          and first craft status — all in one clean dashboard.
+        </p>
+        <img src="addon3.png" alt="WeeklyKnowledge addon showing profession tracking across characters" class="addon-screenshot zoomable">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <span class="footer-title">MIDNIGHT TAILORING GOLD GUIDE</span>
+    <p class="footer-disclaimer">
+      Fan-made guide for World of Warcraft: The War Within &mdash; Midnight.
+      Not affiliated with or endorsed by Blizzard Entertainment.
+    </p>
+    <p class="footer-note">
+      Strategies and locations based on personal experience. Your results may vary by server and patch.
+    </p>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar scroll
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // WoW-style tabs
+    document.querySelectorAll('.wow-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.dataset.tab;
+        const container = tab.closest('.wow-tabs');
+        container.querySelectorAll('.wow-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        container.querySelectorAll('.wow-tab-panel').forEach(p => p.classList.remove('active'));
+        container.querySelector('#tab-' + tabId).classList.add('active');
+      });
+    });
+
+    // Item cards: hovering the whole card triggers the wowhead tooltip on the inner link
+    document.querySelectorAll('.item-card[data-wh-item]').forEach(card => {
+      const link = card.querySelector('.item-wh-link');
+      if (!link) return;
+      card.style.cursor = 'pointer';
+      card.addEventListener('mouseenter', () => {
+        link.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+        link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      });
+      card.addEventListener('mouseleave', () => {
+        link.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+        link.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
+      });
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        link.click();
+      });
+    });
+
+    // Lightbox for zoomable images
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.preventDefault();
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Re-trigger Wowhead tooltips
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof $WowheadPower !== 'undefined') {
+        $WowheadPower.refreshLinks();
+      }
+    });
+  </script>
+</body>
+</html>
